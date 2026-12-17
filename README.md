@@ -36,6 +36,8 @@ cd Trader-Performance-vs-Market-Sentiment
 python -m venv .venv
 ```
 
+On Windows, deeply nested checkout paths can exceed the Jupyter installation path limit. In that case, create and activate a shorter environment path, such as `python -m venv "$env:LOCALAPPDATA\venvs\sentiment"` followed by `& "$env:LOCALAPPDATA\venvs\sentiment\Scripts\Activate.ps1"`.
+
 Activate the environment, install dependencies, then launch the notebook:
 
 ```bash
@@ -75,9 +77,9 @@ python research_validation.py --csv account_days.csv --cutoff 2024-03-01
 
 ## Validation and limitations
 
-There is no automated test suite. The notebook contains analysis code and visual outputs, but the repository does not include the raw inputs or a pinned data snapshot, so those outputs cannot be independently reproduced from this repository alone. Re-run all cells after adding the authorized input data and inspect the assumptions and output before relying on a result.
+The automated tests cover the separate synthetic validation and regime comparison workflows. The notebook contains analysis code and visual outputs, but the repository does not include the raw inputs or a pinned data snapshot, so those outputs cannot be independently reproduced from this repository alone. Re-run all cells after adding authorized input data and inspect the assumptions and output before relying on a result.
 
-Next improvements: document data provenance and licenses; add schema and quality checks for input files; use a time-based, account-aware validation design; record quantitative results with confidence intervals and effect sizes; and make the notebook runnable in a clean environment.
+The synthetic workflow demonstrates time-based, account-aware validation and paired effect estimation. Applying these methods to the original notebook requires verified inputs and documented data permissions.
 
 ## Ownership
 
