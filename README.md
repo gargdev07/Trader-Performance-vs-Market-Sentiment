@@ -24,6 +24,8 @@ The notebook expects two CSV files at the repository root:
 
 These input files are not included in the repository. Their source, collection period, licensing, and any filtering applied before analysis are not documented here yet. Obtain authorized copies, place them beside the notebook, and document their provenance before attempting to reproduce or publish results.
 
+For a new study, [Hyperliquid’s historical-data documentation](https://hyperliquid.gitbook.io/hyperliquid-docs/historical-data) describes fill archives and notes potential requester-paid transfer costs. Check costs and permissions before accessing them. [Alternative.me’s index API](https://alternative.me/crypto/fear-and-greed-index/#api) supports historical CSV with `https://api.alternative.me/fng/?limit=0&format=csv` and requires prominent attribution. These sources are candidates for a new dataset. The provenance of the notebook’s original files remains unverified.
+
 ## Run locally
 
 Requires Python 3.10 or newer.
@@ -42,6 +44,34 @@ jupyter notebook Dev_Garg_Trader_Performance_vs_Market_Sentiment.ipynb
 ```
 
 The analysis will not run from a clean clone until both input CSVs are supplied.
+
+## Reproducible validation example
+
+The separate example runs on deterministic synthetic account-day data with no private inputs.
+
+```bash
+python research_validation.py
+python regime_summary.py
+python -m unittest discover -v
+```
+
+It predicts the next observed day’s positive PnL using current-day features. Training labels precede the cutoff, and evaluation uses future observations from held-out accounts. This tests a different question from the notebook’s random split. The synthetic scores do not reproduce its results.
+
+The synthetic example produced 1,593 training examples and 377 future held-out examples. Majority and standardized nearest-centroid accuracy were 0.469 and 0.488. These values illustrate the workflow and carry no evidence about real traders.
+
+### Regime comparison
+
+`regime_summary.py` calculates each account’s mean daily PnL difference between Greed and Fear, then averages those paired differences. It reports a paired standardized effect and a percentile bootstrap interval resampling accounts. Shared market dates can introduce dependence across accounts, so the interval is illustrative. The chart uses synthetic data only.
+
+![Synthetic paired regime comparison](reports/synthetic-regime.svg)
+
+Use `python regime_summary.py --csv authorized.csv` for a separately authorized file with `account,regime,pnl` columns. Only Fear and Greed rows enter this comparison.
+
+For authorized data, supply an account-day CSV with `account,date,trades,volume,pnl` and an appropriate ISO date cutoff.
+
+```bash
+python research_validation.py --csv account_days.csv --cutoff 2024-03-01
+```
 
 ## Validation and limitations
 
