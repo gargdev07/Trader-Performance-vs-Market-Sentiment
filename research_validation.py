@@ -13,6 +13,7 @@ def synthetic_rows():
     return [
         {"account": f"synthetic-{a}", "date": str(date(2024, 1, 1) + timedelta(days=d)),
          "trades": rng.randint(1, 30), "volume": round(rng.uniform(100, 5000), 2),
+         "regime": "Fear" if d % 14 < 7 else "Greed",
          "pnl": round(rng.gauss(0, 120), 2)}
         for a in range(40) for d in range(90)
     ]
@@ -51,7 +52,6 @@ def evaluate(train, test):
     labels = [e[4] for e in train]
     majority = int(sum(labels) > len(labels) / 2)
     columns = list(zip(*(e[3] for e in train)))
-    centers = [mean(col) for col in columns]
     scales = [pstdev(col) or 1 for col in columns]
     centroids = [
         [mean(e[3][i] for e in train if e[4] == label) for i in range(len(columns))]

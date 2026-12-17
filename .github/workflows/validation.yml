@@ -10,3 +10,4 @@ jobs:
           python-version: '3.11'
       - run: python -m unittest discover -v
       - run: python research_validation.py
+      - run: python regime_summary.py

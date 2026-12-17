@@ -2,6 +2,7 @@ import unittest
 from datetime import date
 
 from research_validation import split_examples, synthetic_rows
+from regime_summary import summarize
 
 
 class ValidationTests(unittest.TestCase):
@@ -18,6 +19,11 @@ class ValidationTests(unittest.TestCase):
         row = synthetic_rows()[0]
         with self.assertRaises(ValueError):
             split_examples([row, row], date(2024, 3, 1))
+
+    def test_regime_summary_is_reproducible(self):
+        rows = synthetic_rows()
+        self.assertEqual(summarize(rows), summarize(rows))
+        self.assertEqual(summarize(rows)[0], 40)
 
 
 if __name__ == "__main__":
