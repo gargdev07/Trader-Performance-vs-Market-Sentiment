@@ -43,6 +43,23 @@ jupyter notebook Dev_Garg_Trader_Performance_vs_Market_Sentiment.ipynb
 
 The analysis will not run from a clean clone until both input CSVs are supplied.
 
+## Reproducible validation example
+
+The separate example runs on deterministic synthetic account-day data with no private inputs.
+
+```bash
+python research_validation.py
+python -m unittest discover -v
+```
+
+It predicts the next observed day’s positive PnL using current-day features. Training labels precede the cutoff, and evaluation uses future observations from held-out accounts. This tests a different question from the notebook’s random split. The synthetic scores do not reproduce its results.
+
+For authorized data, supply an account-day CSV with `account,date,trades,volume,pnl` and an appropriate ISO date cutoff.
+
+```bash
+python research_validation.py --csv account_days.csv --cutoff 2024-03-01
+```
+
 ## Validation and limitations
 
 There is no automated test suite. The notebook contains analysis code and visual outputs, but the repository does not include the raw inputs or a pinned data snapshot, so those outputs cannot be independently reproduced from this repository alone. Re-run all cells after adding the authorized input data and inspect the assumptions and output before relying on a result.
